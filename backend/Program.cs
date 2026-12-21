@@ -15,9 +15,7 @@ builder.Services.AddSingleton<SecurityService>();
 builder.Services.AddSingleton<VnPayService>();
 builder.Services.AddSingleton<DatabaseSeeder>();
 
-var jwtSecret = Environment.GetEnvironmentVariable("JWT_SECRET")
-                ?? builder.Configuration["Jwt:Secret"]
-                ?? throw new InvalidOperationException("Missing Jwt:Secret");
+var jwtSecret = SecurityService.ResolveJwtSecret(builder.Configuration);
 
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(options =>

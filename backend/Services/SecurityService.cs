@@ -33,9 +33,17 @@ public class SecurityService(IConfiguration config)
         return CryptographicOperations.FixedTimeEquals(actual, expected);
     }
 
+    public static string ResolveJwtSecret(IConfiguration config)
+    {
+        var env = Environment.GetEnvironmentVariable("JWT_SECRET");
+        return !string.IsNullOrWhiteSpace(env)
+            ? env
+            : config["Jwt:Secret"] ?? throw new InvalidOperationException("Missing Jwt:Secret");
+    }
+
     public string GenerateJwtToken(int userId, string email, string fullName, string role, int? instructorId = null)
     {
-        var secret = config["Jwt:Secret"] ?? throw new InvalidOperationException("Missing Jwt:Secret");
+        var secret = ResolveJwtSecret(config);
         var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(secret));
         var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
 
