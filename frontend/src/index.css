@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --color-navy: #0F172A;
+    --color-primary: #1D4ED8;
+    --color-primary-hover: #1E40AF;
+    --color-accent: #EA580C;
+    --color-bg: #F8FAFC;
+  }
+
+  body {
+    font-family: 'Be Vietnam Pro', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: var(--color-bg);
+    color: #0F172A;
+    line-height: 1.55;
+  }
+
+  button, a {
+    cursor: pointer;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.card-hover {
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease;
+}
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 34px -12px rgba(15, 23, 42, 0.14);
+}
