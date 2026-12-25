@@ -69,7 +69,7 @@ public class PaymentsController(DbService db, VnPayService vnPay, IConfiguration
             return BadRequest(new { message = "Đơn hàng 0đ không cần thanh toán qua cổng ngân hàng." });
 
         var txnRef = $"NTU{DateTime.UtcNow:yyyyMMddHHmmss}{Random.Shared.Next(1000, 9999)}";
-        var ipAddr = HttpContext.Connection.RemoteIpAddress?.ToString() ?? "127.0.0.1";
+        var ipAddr = ResolveClientIp(HttpContext);
         var frontendBase = Environment.GetEnvironmentVariable("FRONTEND_URL")
                            ?? config["FrontendUrl"]
                            ?? "http://localhost:5173";
@@ -296,6 +296,18 @@ public class PaymentsController(DbService db, VnPayService vnPay, IConfiguration
 
         return new PaymentVerificationResult(false, "00", responseCode ?? "99", failedMsg,
             txnRef, payment.Amount, payment.OrderCode, isSimulator, false, bankCode, transactionNo);
+    }
+
+    private static string ResolveClientIp(HttpContext ctx)
+    {
+        var forwarded = ctx.Request.Headers["X-Forwarded-For"].FirstOrDefault();
+        var raw = !string.IsNullOrWhiteSpace(forwarded)
+            ? forwarded.Split(',')[0].Trim()
+            : ctx.Connection.RemoteIpAddress?.MapToIPv4().ToString();
+
+        if (string.IsNullOrWhiteSpace(raw) || raw == "::1" || raw.Contains(':'))
+            return "127.0.0.1";
+        return raw;
     }
 
     public record PaymentVerificationResult(

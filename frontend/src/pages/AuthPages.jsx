@@ -82,7 +82,7 @@ export function LoginPage() {
 
         <div className="mt-6 rounded-2xl bg-slate-50 p-4">
           <div className="flex items-center gap-1.5 text-xs font-bold text-slate-800">
-            <Shield className="h-4 w-4 text-blue-700" /> Tài khoản Demo (Phục vụ kiểm thử &amp; bảo vệ)
+            <Shield className="h-4 w-4 text-blue-700" /> Tài khoản Học viên trải nghiệm nhanh
           </div>
           <div className="mt-2.5 grid gap-2 text-xs">
             <button
@@ -91,20 +91,6 @@ export function LoginPage() {
               className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-left hover:border-blue-600"
             >
               <strong>Học viên:</strong> sinhvien1@ntulearning.edu.vn / Student@123
-            </button>
-            <button
-              type="button"
-              onClick={() => fillDemo('giangvien1@ntulearning.edu.vn', 'Instructor@123')}
-              className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-left hover:border-blue-600"
-            >
-              <strong>Giảng viên:</strong> giangvien1@ntulearning.edu.vn / Instructor@123
-            </button>
-            <button
-              type="button"
-              onClick={() => fillDemo('admin@ntulearning.edu.vn', 'Admin@123')}
-              className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-left hover:border-blue-600"
-            >
-              <strong>Admin:</strong> admin@ntulearning.edu.vn / Admin@123
             </button>
           </div>
         </div>

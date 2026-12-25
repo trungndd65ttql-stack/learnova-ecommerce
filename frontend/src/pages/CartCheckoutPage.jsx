@@ -207,10 +207,16 @@ export function CartPage() {
                 </div>
               </div>
 
-              {gatewayStatus && !gatewayStatus.isRealSandboxConfigured && (
-                <div className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900">
-                  <strong>Chế độ kiểm thử nội bộ:</strong> Chưa cấu hình <code>VNPAY_TMN_CODE</code> thật nên hệ thống chuyển sang <strong>Mô phỏng VNPay Sandbox</strong> (vẫn ký và xác minh HMAC-SHA512 thực tế).
-                </div>
+              {gatewayStatus && (
+                gatewayStatus.isRealSandboxConfigured ? (
+                  <div className="mt-4 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-xs text-emerald-900">
+                    <strong>Cổng VNPay Sandbox đã kết nối:</strong> Khi bấm thanh toán, hệ thống sẽ chuyển hướng trực tiếp sang cổng liên ngân hàng chính thức <code>sandbox.vnpayment.vn</code>.
+                  </div>
+                ) : (
+                  <div className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900">
+                    <strong>Chế độ kiểm thử nội bộ:</strong> Chưa cấu hình <code>VNPAY_TMN_CODE</code> và <code>VNPAY_HASH_SECRET</code> nên hệ thống dùng <strong>Mô phỏng VNPay Sandbox</strong> (vẫn ký và xác minh HMAC-SHA512).
+                  </div>
+                )
               )}
 
               <button

@@ -10,11 +10,11 @@ namespace NtuLearningHub.Api.Services;
 /// </summary>
 public class VnPayService(IConfiguration config)
 {
-    public string TmnCode => Environment.GetEnvironmentVariable("VNPAY_TMN_CODE")
-                             ?? config["VnPay:TmnCode"] ?? "";
+    public string TmnCode => (Environment.GetEnvironmentVariable("VNPAY_TMN_CODE")
+                              ?? config["VnPay:TmnCode"] ?? "").Trim();
 
-    public string HashSecret => Environment.GetEnvironmentVariable("VNPAY_HASH_SECRET")
-                                ?? config["VnPay:HashSecret"] ?? "";
+    public string HashSecret => (Environment.GetEnvironmentVariable("VNPAY_HASH_SECRET")
+                                 ?? config["VnPay:HashSecret"] ?? "").Trim();
 
     public string SimulatorHashSecret => config["VnPay:SimulatorHashSecret"]
                                          ?? "NTU_VNPAY_SANDBOX_SIMULATOR_SECRET_65134009";
@@ -22,12 +22,13 @@ public class VnPayService(IConfiguration config)
     public bool IsRealSandboxConfigured =>
         !string.IsNullOrWhiteSpace(TmnCode) && !string.IsNullOrWhiteSpace(HashSecret);
 
-    public string PaymentGatewayUrl => config["VnPay:PaymentUrl"]
-                                       ?? "https://sandbox.vnpayment.vn/paymentv2/vpcpay.html";
+    public string PaymentGatewayUrl => (Environment.GetEnvironmentVariable("VNPAY_PAYMENT_URL")
+                                        ?? config["VnPay:PaymentUrl"]
+                                        ?? "https://sandbox.vnpayment.vn/paymentv2/vpcpay.html").Trim();
 
-    public string ReturnUrl => Environment.GetEnvironmentVariable("VNPAY_RETURN_URL")
-                               ?? config["VnPay:ReturnUrl"]
-                               ?? "http://localhost:5173/payment/vnpay-return";
+    public string ReturnUrl => (Environment.GetEnvironmentVariable("VNPAY_RETURN_URL")
+                                ?? config["VnPay:ReturnUrl"]
+                                ?? "http://localhost:5173/payment/vnpay-return").Trim();
 
     public (string PaymentUrl, string SecureHash, string GatewayMode) CreatePaymentUrl(
         string txnRef,
@@ -50,6 +51,7 @@ public class VnPayService(IConfiguration config)
             ["vnp_TmnCode"] = tmnCode,
             ["vnp_Amount"] = ((long)(amountVnd * 100)).ToString(),
             ["vnp_CreateDate"] = vnNow.ToString("yyyyMMddHHmmss"),
+            ["vnp_ExpireDate"] = vnNow.AddMinutes(15).ToString("yyyyMMddHHmmss"),
             ["vnp_CurrCode"] = "VND",
             ["vnp_IpAddr"] = string.IsNullOrWhiteSpace(ipAddr) ? "127.0.0.1" : ipAddr,
             ["vnp_Locale"] = "vn",
