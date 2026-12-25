@@ -84,7 +84,7 @@ public class DatabaseSeeder(DbService db, ILogger<DatabaseSeeder> logger)
 
         var studentNames = new[]
         {
-            "Nguyễn Minh Anh", "Trần Quốc Huy", "Lê Hoàng Yến", "Phạm Gia Bảo", "Huỳnh Thị Ngọc Trâm",
+            "Nguyễn Đặng Đức Trung", "Trần Quốc Huy", "Lê Hoàng Yến", "Phạm Gia Bảo", "Huỳnh Thị Ngọc Trâm",
             "Đặng Văn Khoa", "Vũ Thị Thanh Tú", "Bùi Nhật Minh", "Ngô Phương Thảo", "Dương Tấn Phát"
         };
         var studentIds = new List<int>();
