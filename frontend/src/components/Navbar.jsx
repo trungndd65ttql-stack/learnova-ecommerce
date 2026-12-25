@@ -2,12 +2,10 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
   Bell,
-  BookOpen,
   GraduationCap,
   LayoutDashboard,
   LogOut,
   Menu,
-  MessageSquare,
   Search,
   ShoppingCart,
   User,
@@ -38,23 +36,18 @@ export default function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-2.5 sm:gap-4 sm:px-6 sm:py-3">
-        <Link to="/" className="flex min-w-0 shrink items-center gap-2">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-slate-900 to-blue-700 text-white shadow-sm sm:h-10 sm:w-10">
-            <GraduationCap className="h-5 w-5 sm:h-6 sm:w-6" />
+    <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:gap-5 sm:px-6">
+        <Link to="/" className="flex shrink-0 items-center gap-2.5">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-slate-900 to-blue-700 text-white shadow-sm">
+            <GraduationCap className="h-5 w-5" />
           </div>
-          <div className="min-w-0">
-            <span className="block text-sm font-extrabold tracking-tight text-slate-900 sm:text-base">
-              Learnova
-            </span>
-            <span className="hidden whitespace-nowrap text-[11px] font-medium text-blue-700 xl:block">
-              Học tập đổi mới, phát triển không ngừng
-            </span>
-          </div>
+          <span className="text-[17px] font-bold tracking-tight text-slate-900">
+            Learnova
+          </span>
         </Link>
 
-        <form onSubmit={handleSearch} className="hidden max-w-md flex-1 md:flex">
+        <form onSubmit={handleSearch} className="hidden max-w-sm flex-1 md:flex lg:max-w-md">
           <div className="relative w-full">
             <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
             <input
@@ -62,36 +55,34 @@ export default function Navbar() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Tìm khóa học TMĐT, Power BI, React..."
-              className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2 pl-10 pr-4 text-sm text-slate-900 outline-none transition focus:border-blue-600 focus:bg-white focus:ring-2 focus:ring-blue-100"
+              className="w-full rounded-full border border-slate-200 bg-slate-100/70 py-2 pl-10 pr-4 text-[13.5px] text-slate-900 outline-none transition focus:border-blue-600 focus:bg-white focus:ring-2 focus:ring-blue-100"
             />
           </div>
         </form>
 
-        <nav className="hidden shrink-0 items-center gap-4 whitespace-nowrap text-sm font-semibold text-slate-700 lg:flex">
-          <Link to="/courses" className="hover:text-blue-700">
+        <nav className="hidden shrink-0 items-center gap-1 whitespace-nowrap text-[13.5px] font-medium text-slate-600 lg:flex">
+          <Link to="/courses" className="rounded-lg px-3 py-1.5 transition hover:bg-slate-100 hover:text-blue-700">
             Khóa học
           </Link>
-          <Link to="/forum" className="inline-flex items-center gap-1 hover:text-blue-700">
-            <MessageSquare className="h-4 w-4" />
+          <Link to="/forum" className="rounded-lg px-3 py-1.5 transition hover:bg-slate-100 hover:text-blue-700">
             Diễn đàn
           </Link>
-          <Link to="/qa" className="hover:text-blue-700">
+          <Link to="/qa" className="rounded-lg px-3 py-1.5 transition hover:bg-slate-100 hover:text-blue-700">
             Hỏi đáp Q&amp;A
           </Link>
           {user && (
-            <Link to="/my-courses" className="inline-flex items-center gap-1 text-blue-700 hover:text-blue-900">
-              <BookOpen className="h-4 w-4" />
+            <Link to="/my-courses" className="rounded-lg px-3 py-1.5 text-blue-700 transition hover:bg-blue-50">
               Khóa học của tôi
             </Link>
           )}
           {user?.role === 'Instructor' && (
-            <Link to="/instructor" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700">
+            <Link to="/instructor" className="inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-orange-600 transition hover:bg-orange-50">
               <LayoutDashboard className="h-4 w-4" />
               Giảng viên
             </Link>
           )}
           {user?.role === 'Admin' && (
-            <Link to="/admin" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700">
+            <Link to="/admin" className="inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-orange-600 transition hover:bg-orange-50">
               <LayoutDashboard className="h-4 w-4" />
               Quản trị
             </Link>

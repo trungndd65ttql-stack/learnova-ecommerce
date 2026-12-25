@@ -8,8 +8,8 @@ public record UpdateProfileRequest(string FullName, string? Phone, string? Bio, 
 public record ChangePasswordRequest(string CurrentPassword, string NewPassword);
 
 public record AddToCartRequest(int CourseId);
-public record ApplyCouponRequest(string Code);
-public record CheckoutRequest(string? CouponCode, string? Note, string? BankCode);
+public record ApplyCouponRequest(string Code, int[]? CourseIds = null);
+public record CheckoutRequest(string? CouponCode, string? Note, string? BankCode, int[]? CourseIds = null);
 
 public record CreateVnPayRequest(int OrderId, string? BankCode);
 public record SimulatorConfirmRequest(

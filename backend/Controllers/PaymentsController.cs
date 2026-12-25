@@ -294,6 +294,15 @@ public class PaymentsController(DbService db, VnPayService vnPay, IConfiguration
             UPDATE dbo.Orders SET Status = @Status WHERE Id = @OrderId AND Status = 'Pending';",
             new { OrderId = payment.OrderId, Status = failedStatus });
 
+        if (failedStatus == "Cancelled")
+        {
+            await conn.ExecuteAsync(@"
+                DELETE FROM dbo.CartItems
+                WHERE CartId IN (SELECT Id FROM dbo.Cart WHERE UserId = @UserId)
+                  AND CourseId IN (SELECT CourseId FROM dbo.OrderDetails WHERE OrderId = @OrderId);",
+                new { UserId = payment.UserId, OrderId = payment.OrderId });
+        }
+
         return new PaymentVerificationResult(false, "00", responseCode ?? "99", failedMsg,
             txnRef, payment.Amount, payment.OrderCode, isSimulator, false, bankCode, transactionNo);
     }

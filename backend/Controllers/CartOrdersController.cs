@@ -152,12 +152,25 @@ public class CartOrdersController(DbService db) : ControllerBase
             return BadRequest(new { message = "Vui lòng nhập mã giảm giá." });
 
         using var conn = db.CreateConnection();
-        var subTotal = await conn.ExecuteScalarAsync<decimal?>(@"
-            SELECT SUM(COALESCE(c.DiscountPrice, c.Price))
-            FROM dbo.Cart ca
-            JOIN dbo.CartItems ci ON ci.CartId = ca.Id
-            JOIN dbo.Courses c ON ci.CourseId = c.Id
-            WHERE ca.UserId = @UserId;", new { UserId = userId }) ?? 0m;
+        decimal subTotal;
+        if (req.CourseIds is { Length: > 0 })
+        {
+            var requestedIds = req.CourseIds.Distinct().ToArray();
+            subTotal = await conn.ExecuteScalarAsync<decimal?>($@"
+                SELECT SUM(COALESCE(c.DiscountPrice, c.Price))
+                FROM dbo.Courses c
+                WHERE c.Status = 'Published' AND {db.InArray("c.Id", "CourseIds")};",
+                new { CourseIds = requestedIds }) ?? 0m;
+        }
+        else
+        {
+            subTotal = await conn.ExecuteScalarAsync<decimal?>(@"
+                SELECT SUM(COALESCE(c.DiscountPrice, c.Price))
+                FROM dbo.Cart ca
+                JOIN dbo.CartItems ci ON ci.CartId = ca.Id
+                JOIN dbo.Courses c ON ci.CourseId = c.Id
+                WHERE ca.UserId = @UserId;", new { UserId = userId }) ?? 0m;
+        }
 
         if (subTotal <= 0)
             return BadRequest(new { message = "Giỏ hàng trống hoặc chỉ có khóa học miễn phí." });
@@ -186,23 +199,37 @@ public class CartOrdersController(DbService db) : ControllerBase
         using var conn = db.CreateConnection();
         conn.Open();
 
-        var cartCourses = (await conn.QueryAsync<CartCourseRow>(@"
-            SELECT c.Id, c.Title, COALESCE(c.DiscountPrice, c.Price) AS UnitPrice
-            FROM dbo.Cart ca
-            JOIN dbo.CartItems ci ON ci.CartId = ca.Id
-            JOIN dbo.Courses c ON ci.CourseId = c.Id
-            WHERE ca.UserId = @UserId AND c.Status = 'Published';",
-            new { UserId = userId })).ToList();
+        List<CartCourseRow> cartCourses;
+        bool isBuyNowSelection = req.CourseIds is { Length: > 0 };
+        if (isBuyNowSelection)
+        {
+            var requestedIds = req.CourseIds!.Distinct().ToArray();
+            cartCourses = (await conn.QueryAsync<CartCourseRow>($@"
+                SELECT c.Id, c.Title, COALESCE(c.DiscountPrice, c.Price) AS UnitPrice
+                FROM dbo.Courses c
+                WHERE c.Status = 'Published' AND {db.InArray("c.Id", "CourseIds")};",
+                new { CourseIds = requestedIds })).ToList();
+        }
+        else
+        {
+            cartCourses = (await conn.QueryAsync<CartCourseRow>(@"
+                SELECT c.Id, c.Title, COALESCE(c.DiscountPrice, c.Price) AS UnitPrice
+                FROM dbo.Cart ca
+                JOIN dbo.CartItems ci ON ci.CartId = ca.Id
+                JOIN dbo.Courses c ON ci.CourseId = c.Id
+                WHERE ca.UserId = @UserId AND c.Status = 'Published';",
+                new { UserId = userId })).ToList();
+        }
 
         if (cartCourses.Count == 0)
-            return BadRequest(new { message = "Giỏ hàng của bạn đang trống." });
+            return BadRequest(new { message = isBuyNowSelection ? "Không tìm thấy khóa học hợp lệ để thanh toán." : "Giỏ hàng của bạn đang trống." });
 
         var courseIds = cartCourses.Select(x => x.Id).ToArray();
         var alreadyOwnedCount = await conn.ExecuteScalarAsync<int>(
             $"SELECT COUNT(*) FROM dbo.Enrollments WHERE UserId = @UserId AND {db.InArray("CourseId", "CourseIds")};",
             new { UserId = userId, CourseIds = courseIds });
         if (alreadyOwnedCount > 0)
-            return Conflict(new { message = "Giỏ hàng chứa khóa học bạn đã sở hữu. Vui lòng xóa khỏi giỏ trước khi đặt mua." });
+            return Conflict(new { message = isBuyNowSelection ? "Bạn đã sở hữu khóa học này rồi, không thể mua trùng." : "Giỏ hàng chứa khóa học bạn đã sở hữu. Vui lòng xóa khỏi giỏ trước khi đặt mua." });
 
         decimal subTotal = cartCourses.Sum(x => x.UnitPrice);
         decimal discountAmount = 0;
@@ -262,9 +289,11 @@ public class CartOrdersController(DbService db) : ControllerBase
                         "INSERT INTO dbo.Enrollments (UserId, CourseId, OrderId) VALUES (@UserId, @CourseId, @OrderId);",
                         new { UserId = userId, CourseId = item.Id, OrderId = orderId }, tx);
                 }
-                await conn.ExecuteAsync(@"
-                    DELETE FROM dbo.CartItems WHERE CartId IN (SELECT Id FROM dbo.Cart WHERE UserId = @UserId);",
-                    new { UserId = userId }, tx);
+                await conn.ExecuteAsync($@"
+                    DELETE FROM dbo.CartItems
+                    WHERE CartId IN (SELECT Id FROM dbo.Cart WHERE UserId = @UserId)
+                      AND {db.InArray("CourseId", "CourseIds")};",
+                    new { UserId = userId, CourseIds = courseIds }, tx);
             }
 
             tx.Commit();

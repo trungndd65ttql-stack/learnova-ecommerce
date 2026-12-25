@@ -2,6 +2,7 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
+import SupportChatWidget from './components/SupportChatWidget';
 import HomePage from './pages/HomePage';
 import CoursesPage from './pages/CoursesPage';
 import CourseDetailPage from './pages/CourseDetailPage';
@@ -41,6 +42,7 @@ export default function App() {
             </Routes>
           </main>
           <Footer />
+          <SupportChatWidget />
         </div>
       </AuthProvider>
     </BrowserRouter>

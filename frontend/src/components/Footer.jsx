@@ -3,15 +3,15 @@ import { GraduationCap, Mail, MapPin, ShieldCheck } from 'lucide-react';
 
 export default function Footer() {
   return (
-    <footer className="mt-20 bg-slate-900 text-slate-300">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
+    <footer className="mt-16 bg-slate-950 text-slate-300">
+      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
         <div>
           <div className="flex items-center gap-2.5 text-white">
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600">
               <GraduationCap className="h-6 w-6" />
             </div>
             <div>
-              <div className="text-lg font-extrabold">Learnova</div>
+              <div className="text-base font-bold text-white">Learnova</div>
               <div className="text-xs text-blue-300">Học tập đổi mới, phát triển không ngừng</div>
             </div>
           </div>
@@ -21,7 +21,7 @@ export default function Footer() {
         </div>
 
         <div>
-          <h4 className="text-sm font-bold uppercase tracking-wider text-white">Khám phá</h4>
+          <h4 className="text-sm font-semibold text-white">Khám phá</h4>
           <ul className="mt-4 space-y-2.5 text-sm">
             <li><Link to="/courses" className="hover:text-white">Tất cả khóa học</Link></li>
             <li><Link to="/courses?category=thuong-mai-dien-tu" className="hover:text-white">Thương mại điện tử</Link></li>
@@ -32,7 +32,7 @@ export default function Footer() {
         </div>
 
         <div>
-          <h4 className="text-sm font-bold uppercase tracking-wider text-white">Chính sách &amp; Bảo mật</h4>
+          <h4 className="text-sm font-semibold text-white">Chính sách &amp; bảo mật</h4>
           <ul className="mt-4 space-y-2.5 text-sm text-slate-400">
             <li className="flex items-center gap-2">
               <ShieldCheck className="h-4 w-4 text-emerald-400" />
@@ -45,7 +45,7 @@ export default function Footer() {
         </div>
 
         <div>
-          <h4 className="text-sm font-bold uppercase tracking-wider text-white">Thông tin đồ án</h4>
+          <h4 className="text-sm font-semibold text-white">Thông tin đồ án</h4>
           <ul className="mt-4 space-y-2.5 text-sm text-slate-400">
             <li className="font-semibold text-white">Nguyễn Đặng Đức Trung (MSSV: 65134009)</li>
             <li>Lớp: 65.TTQL-2 • Ngành Thông tin quản lý</li>

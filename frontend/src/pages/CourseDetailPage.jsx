@@ -72,6 +72,10 @@ export default function CourseDetailPage() {
       navigate('/login');
       return;
     }
+    if (goCheckout) {
+      navigate(`/cart?buyNow=${course.id}`);
+      return;
+    }
     try {
       await apiFetch('/cart/items', {
         method: 'POST',
@@ -79,7 +83,6 @@ export default function CourseDetailPage() {
       });
       await refreshCart();
       showToast('Đã thêm khóa học vào giỏ hàng!');
-      if (goCheckout) navigate('/cart');
     } catch (err) {
       showToast(err.message, 'error');
     }

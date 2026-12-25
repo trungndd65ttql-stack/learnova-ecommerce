@@ -44,99 +44,106 @@ export default function HomePage() {
   const tabCourses = data
     ? activeTab === 'bestsellers'
       ? data.bestsellers
-      : activeTab === 'newest'
-      ? data.newest
       : data.topRated
     : [];
 
   return (
     <div>
       {/* Hero Banner */}
-      <section className="bg-gradient-to-br from-slate-950 via-slate-900 to-blue-900 text-white">
-        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-14 sm:px-6 lg:grid-cols-12 lg:py-20">
+      <section className="relative overflow-hidden bg-slate-950 text-white">
+        <div className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-blue-600/20 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-24 left-1/4 h-72 w-72 rounded-full bg-sky-500/10 blur-3xl" />
+
+        <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 py-12 sm:px-6 lg:grid-cols-12 lg:py-16">
           <div className="lg:col-span-6">
-            <span className="inline-flex items-center gap-2 rounded-full border border-blue-400/30 bg-blue-500/15 px-3.5 py-1 text-xs font-semibold text-blue-200">
-              <ShieldCheck className="h-4 w-4 text-emerald-400" />
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1 text-xs font-medium text-sky-300">
+              <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" />
               Learnova • Học tập đổi mới, phát triển không ngừng
             </span>
-            <h1 className="mt-4 text-3xl font-extrabold leading-tight tracking-tight sm:text-5xl">
+            <h1 className="mt-4 text-3xl font-bold leading-[1.2] tracking-tight sm:text-[42px]">
               Nâng tầm tri thức số cùng{' '}
-              <span className="text-sky-400">Learnova</span>
+              <span className="bg-gradient-to-r from-sky-400 to-blue-400 bg-clip-text text-transparent">
+                Learnova
+              </span>
             </h1>
-            <p className="mt-4 text-base leading-relaxed text-slate-300 sm:text-lg">
-              Hệ sinh thái khóa học trực tuyến chuyên sâu về Thương mại điện tử, Dữ liệu, Power BI và Công nghệ Web — tích hợp Diễn đàn thảo luận, Hỏi đáp Q&amp;A trực tiếp cùng giảng viên và Thanh toán liên ngân hàng bảo mật.
+            <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-slate-300 sm:text-base">
+              Khóa học thực chiến về Thương mại điện tử, Dữ liệu, Power BI &amp; Công nghệ Web — tích hợp Diễn đàn, Hỏi đáp Q&amp;A và Thanh toán liên ngân hàng VNPay bảo mật.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <Link
                 to="/courses"
-                className="inline-flex items-center gap-2 rounded-xl bg-orange-600 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-orange-600/30 transition hover:bg-orange-500"
+                className="inline-flex items-center gap-2 rounded-xl bg-orange-600 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-orange-600/25 transition hover:bg-orange-500"
               >
                 Khám phá khóa học
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 to="/forum"
-                className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-6 py-3.5 text-sm font-bold text-white backdrop-blur transition hover:bg-white/20"
+                className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/5 px-5 py-3 text-sm font-medium text-white transition hover:bg-white/10"
               >
-                <MessageSquare className="h-4 w-4" />
+                <MessageSquare className="h-4 w-4 text-sky-300" />
                 Diễn đàn &amp; Q&amp;A
               </Link>
             </div>
 
             {data?.stats && (
-              <div className="mt-10 grid grid-cols-3 gap-4 border-t border-white/15 pt-6">
+              <div className="mt-9 grid grid-cols-3 gap-4 border-t border-white/10 pt-6 sm:flex sm:items-center sm:gap-8">
                 <div>
-                  <div className="text-2xl font-extrabold text-white">{data.stats.totalCourses}+</div>
-                  <div className="text-xs text-slate-300">Khóa học chất lượng</div>
+                  <div className="text-xl font-bold text-white sm:text-2xl">{data.stats.totalCourses}+</div>
+                  <div className="text-xs text-slate-400">Khóa học</div>
                 </div>
+                <div className="hidden h-8 w-px bg-white/10 sm:block" />
                 <div>
-                  <div className="text-2xl font-extrabold text-sky-300">{data.stats.totalInstructors}</div>
-                  <div className="text-xs text-slate-300">Giảng viên chuyên gia</div>
+                  <div className="text-xl font-bold text-sky-400 sm:text-2xl">{data.stats.totalInstructors}</div>
+                  <div className="text-xs text-slate-400">Giảng viên</div>
                 </div>
+                <div className="hidden h-8 w-px bg-white/10 sm:block" />
                 <div>
-                  <div className="text-2xl font-extrabold text-orange-300">{data.stats.totalEnrollments}+</div>
-                  <div className="text-xs text-slate-300">Lượt đăng ký học</div>
+                  <div className="text-xl font-bold text-orange-400 sm:text-2xl">{data.stats.totalEnrollments}+</div>
+                  <div className="text-xs text-slate-400">Lượt đăng ký</div>
                 </div>
               </div>
             )}
           </div>
 
           <div className="lg:col-span-6">
-            <img
-              src="/images/hero-learning.jpg"
-              alt="Learnova — Học tập đổi mới, phát triển không ngừng"
-              className="aspect-video w-full rounded-3xl object-cover shadow-2xl ring-1 ring-white/15"
-            />
+            <div className="overflow-hidden rounded-3xl border border-white/10 bg-slate-900/60 p-2 shadow-2xl">
+              <img
+                src="/images/hero-learning.jpg"
+                alt="Learnova — Học tập đổi mới, phát triển không ngừng"
+                className="aspect-video w-full rounded-2xl object-cover"
+              />
+            </div>
           </div>
         </div>
       </section>
 
       {/* Featured Categories */}
-      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
+      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
         <div className="flex items-end justify-between gap-4">
           <div>
-            <h2 className="text-2xl font-extrabold text-slate-900 sm:text-3xl">Danh mục nổi bật</h2>
-            <p className="mt-1 text-sm text-slate-600">Lộ trình bài bản cho khối ngành Thông tin quản lý &amp; Kinh tế số</p>
+            <h2 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">Danh mục nổi bật</h2>
+            <p className="mt-1 text-sm text-slate-500">Lộ trình bài bản cho khối ngành Thông tin quản lý &amp; Kinh tế số</p>
           </div>
-          <Link to="/courses" className="text-sm font-bold text-blue-700 hover:underline">
+          <Link to="/courses" className="text-sm font-semibold text-blue-700 hover:underline">
             Xem tất cả →
           </Link>
         </div>
 
-        <div className="mt-7 grid grid-cols-2 gap-4 sm:grid-cols-4">
+        <div className="mt-6 grid grid-cols-2 gap-3.5 sm:grid-cols-4">
           {(data?.categories || []).map((cat) => {
             const Icon = ICON_MAP[cat.icon] || BookOpen;
             return (
               <Link
                 key={cat.id}
                 to={`/courses?category=${cat.slug}`}
-                className="card-hover group flex items-start gap-3.5 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm"
+                className="card-hover group flex items-center gap-3.5 rounded-2xl border border-slate-200/80 bg-white p-4 hover:border-blue-300"
               >
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-700 transition group-hover:bg-blue-700 group-hover:text-white">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-700 transition group-hover:bg-blue-700 group-hover:text-white">
                   <Icon className="h-5 w-5" />
                 </div>
                 <div className="min-w-0">
-                  <h3 className="truncate text-sm font-bold text-slate-900">{cat.name}</h3>
+                  <h3 className="line-clamp-2 text-xs font-semibold leading-snug text-slate-900 sm:text-sm">{cat.name}</h3>
                   <p className="mt-0.5 text-xs text-slate-500">{cat.courseCount} khóa học</p>
                 </div>
               </Link>
@@ -145,28 +152,27 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Course Showcase Tabs: Bestsellers / Newest / Top Rated */}
-      <section className="bg-white py-14">
+      {/* Course Showcase Tabs: Bestsellers / Top Rated + Newest */}
+      <section className="border-y border-slate-200/70 bg-white py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
             <div>
-              <h2 className="text-2xl font-extrabold text-slate-900 sm:text-3xl">Khóa học tiêu biểu</h2>
-              <p className="mt-1 text-sm text-slate-600">Chọn lọc những khóa học được học viên quan tâm nhất</p>
+              <h2 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">Khóa học tiêu biểu</h2>
+              <p className="mt-1 text-sm text-slate-500">Những khóa học được đăng ký và đánh giá cao nhất</p>
             </div>
 
-            <div className="inline-flex rounded-xl border border-slate-200 bg-slate-100 p-1">
+            <div className="inline-flex rounded-xl border border-slate-200 bg-slate-100/80 p-1">
               {[
                 { key: 'bestsellers', label: 'Bán chạy nhất' },
-                { key: 'newest', label: 'Khóa học mới' },
                 { key: 'topRated', label: 'Đánh giá cao' },
               ].map((t) => (
                 <button
                   key={t.key}
                   type="button"
                   onClick={() => setActiveTab(t.key)}
-                  className={`rounded-lg px-4 py-2 text-xs font-bold transition sm:text-sm ${
+                  className={`rounded-lg px-4 py-1.5 text-xs font-semibold transition sm:text-sm ${
                     activeTab === t.key
-                      ? 'bg-blue-700 text-white shadow-sm'
+                      ? 'bg-white text-blue-700 shadow-xs'
                       : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
@@ -176,21 +182,21 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {tabCourses.slice(0, 4).map((course) => (
               <CourseCard key={course.id} course={course} />
             ))}
           </div>
 
           {data?.newest && (
-            <div className="mt-14">
+            <div className="mt-12 border-t border-slate-100 pt-10">
               <div className="flex items-center justify-between">
-                <h3 className="text-xl font-extrabold text-slate-900">Khóa học mới cập nhật</h3>
-                <Link to="/courses?sort=newest" className="text-sm font-bold text-blue-700 hover:underline">
+                <h2 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">Khóa học mới ra mắt</h2>
+                <Link to="/courses?sort=newest" className="text-sm font-semibold text-blue-700 hover:underline">
                   Khám phá thêm →
                 </Link>
               </div>
-              <div className="mt-5 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
                 {data.newest.slice(0, 4).map((course) => (
                   <CourseCard key={`new-${course.id}`} course={course} />
                 ))}
@@ -200,74 +206,75 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Platform Benefits */}
-      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
-        <div className="rounded-3xl bg-gradient-to-r from-slate-900 to-blue-900 p-8 text-white sm:p-12">
-          <div className="max-w-2xl">
-            <h2 className="text-2xl font-extrabold sm:text-3xl">
-              Vì sao chọn học cùng Learnova?
-            </h2>
-            <p className="mt-2 text-sm text-blue-200">
-              Quy trình học tập khép kín từ lựa chọn khóa học, thanh toán an toàn đến thực hành và tương tác cộng đồng.
-            </p>
-          </div>
-          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              {
-                icon: ShieldCheck,
-                title: 'Thanh toán VNPay bảo mật',
-                desc: 'Tích hợp cổng thanh toán liên ngân hàng chuẩn HMAC-SHA512, kiểm tra đối soát tự động.',
-              },
-              {
-                icon: MessageSquare,
-                title: 'Diễn đàn & Hỏi đáp 24/7',
-                desc: 'Thảo luận bài học, đặt câu hỏi Q&A trực tiếp và nhận thông báo khi giảng viên giải đáp.',
-              },
-              {
-                icon: CheckCircle2,
-                title: 'Theo dõi tiến độ chi tiết',
-                desc: 'Đánh dấu hoàn thành từng bài giảng, lưu tiến trình tự động theo phần trăm trên CSDL.',
-              },
-              {
-                icon: Award,
-                title: 'Giảng viên giàu kinh nghiệm',
-                desc: 'Đội ngũ giảng viên Đại học Nha Trang và chuyên gia doanh nghiệp trực tiếp hướng dẫn.',
-              },
-            ].map((b) => (
-              <div key={b.title} className="rounded-2xl bg-white/10 p-5 backdrop-blur">
-                <b.icon className="h-7 w-7 text-orange-400" />
-                <h3 className="mt-3 text-base font-bold">{b.title}</h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-slate-300">{b.desc}</p>
+      {/* Platform Benefits - Clean Light Bento Strip */}
+      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
+        <div className="max-w-2xl">
+          <h2 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
+            Vì sao chọn học cùng Learnova?
+          </h2>
+          <p className="mt-1 text-sm text-slate-500">
+            Quy trình học tập khép kín từ lựa chọn khóa học, thanh toán an toàn đến thực hành và tương tác cộng đồng.
+          </p>
+        </div>
+
+        <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            {
+              icon: ShieldCheck,
+              title: 'Thanh toán VNPay bảo mật',
+              desc: 'Cổng thanh toán liên ngân hàng chuẩn HMAC-SHA512, đối soát tự động.',
+            },
+            {
+              icon: MessageSquare,
+              title: 'Diễn đàn & Hỏi đáp 24/7',
+              desc: 'Thảo luận bài học, đặt câu hỏi Q&A trực tiếp cùng giảng viên.',
+            },
+            {
+              icon: CheckCircle2,
+              title: 'Theo dõi tiến độ chi tiết',
+              desc: 'Đánh dấu hoàn thành từng bài giảng, lưu tiến trình tự động theo %.',
+            },
+            {
+              icon: Award,
+              title: 'Giảng viên giàu kinh nghiệm',
+              desc: 'Giảng viên Đại học Nha Trang và chuyên gia doanh nghiệp hướng dẫn.',
+            },
+          ].map((b) => (
+            <div key={b.title} className="rounded-2xl border border-slate-200/80 bg-white p-5">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-700">
+                <b.icon className="h-5 w-5" />
               </div>
-            ))}
-          </div>
+              <h3 className="mt-4 text-sm font-semibold text-slate-900">{b.title}</h3>
+              <p className="mt-1.5 text-xs leading-relaxed text-slate-500">{b.desc}</p>
+            </div>
+          ))}
         </div>
       </section>
 
       {/* Featured Instructors */}
-      <section className="bg-white py-14">
+      <section className="border-y border-slate-200/70 bg-white py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <h2 className="text-2xl font-extrabold text-slate-900 sm:text-3xl">Giảng viên nổi bật</h2>
-          <p className="mt-1 text-sm text-slate-600">Đội ngũ chuyên gia đồng hành cùng bạn trong suốt quá trình học</p>
-          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
+          <h2 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">Giảng viên nổi bật</h2>
+          <p className="mt-1 text-sm text-slate-500">Đội ngũ chuyên gia đồng hành cùng bạn trong suốt quá trình học</p>
+          <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
             {(data?.instructors || []).map((inst) => (
               <div
                 key={inst.id}
-                className="flex flex-col items-center rounded-2xl border border-slate-200 bg-slate-50 p-5 text-center"
+                className="flex flex-col items-center rounded-2xl border border-slate-200/80 bg-slate-50/70 p-5 text-center transition hover:border-blue-300 hover:bg-white"
               >
                 <img
                   src={inst.avatarUrl || '/images/avatars/inst-1.svg'}
                   alt={inst.fullName}
-                  className="h-20 w-20 rounded-full object-cover shadow-md ring-4 ring-white"
+                  className="h-18 w-18 rounded-full object-cover shadow-sm ring-4 ring-white"
                 />
-                <h3 className="mt-3 text-sm font-bold text-slate-900">{inst.fullName}</h3>
-                <p className="mt-1 text-xs font-medium text-blue-700">{inst.headline}</p>
-                <div className="mt-3 flex items-center gap-3 text-xs text-slate-500">
+                <h3 className="mt-3 text-sm font-semibold text-slate-900">{inst.fullName}</h3>
+                <p className="mt-1 line-clamp-2 text-xs font-medium text-blue-700">{inst.headline}</p>
+                <div className="mt-auto flex items-center gap-3 pt-3 text-xs text-slate-500">
                   <span className="inline-flex items-center gap-1">
-                    <BookOpen className="h-3.5 w-3.5" /> {inst.courseCount} khóa
+                    <BookOpen className="h-3.5 w-3.5 text-slate-400" /> {inst.courseCount} khóa
                   </span>
                   <span className="inline-flex items-center gap-1">
-                    <Users className="h-3.5 w-3.5" /> {inst.totalStudents} HV
+                    <Users className="h-3.5 w-3.5 text-slate-400" /> {inst.totalStudents} HV
                   </span>
                 </div>
               </div>
@@ -277,14 +284,14 @@ export default function HomePage() {
       </section>
 
       {/* Testimonials */}
-      <section className="mx-auto max-w-7xl px-4 pt-14 sm:px-6">
-        <h2 className="text-2xl font-extrabold text-slate-900 sm:text-3xl">Đánh giá từ học viên</h2>
-        <p className="mt-1 text-sm text-slate-600">Phản hồi thực tế từ sinh viên đã hoàn thành khóa học</p>
-        <div className="mt-8 grid gap-6 md:grid-cols-3">
+      <section className="mx-auto max-w-7xl px-4 pt-12 sm:px-6">
+        <h2 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">Đánh giá từ học viên</h2>
+        <p className="mt-1 text-sm text-slate-500">Phản hồi thực tế từ sinh viên đã hoàn thành khóa học</p>
+        <div className="mt-6 grid gap-5 md:grid-cols-3">
           {(data?.testimonials || []).slice(0, 3).map((t) => (
-            <div key={t.id} className="flex min-w-0 flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+            <div key={t.id} className="flex min-w-0 flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-6">
               <div>
-                <div className="flex items-center gap-1 text-amber-500">
+                <div className="flex items-center gap-0.5 text-amber-500">
                   {Array.from({ length: t.rating }).map((_, idx) => (
                     <Star key={idx} className="h-4 w-4 fill-amber-500" />
                   ))}
@@ -295,10 +302,10 @@ export default function HomePage() {
                 <img
                   src={t.studentAvatar || '/images/avatars/student-1.svg'}
                   alt={t.studentName}
-                  className="h-10 w-10 rounded-full object-cover"
+                  className="h-9 w-9 rounded-full object-cover"
                 />
                 <div className="min-w-0">
-                  <div className="truncate text-sm font-bold text-slate-900">{t.studentName}</div>
+                  <div className="truncate text-sm font-semibold text-slate-900">{t.studentName}</div>
                   <Link to={`/courses/${t.courseSlug}`} className="block truncate text-xs text-blue-700 hover:underline">
                     {t.courseTitle}
                   </Link>
