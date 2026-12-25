@@ -18,6 +18,7 @@ export default function AdminDashboardPage() {
   const { user, showToast } = useAuth();
   const [tab, setTab] = useState('overview');
   const [dash, setDash] = useState(null);
+  const [dbEngine, setDbEngine] = useState('');
   const [usersData, setUsersData] = useState({ users: [], roles: [] });
   const [categories, setCategories] = useState([]);
   const [courses, setCourses] = useState([]);
@@ -42,7 +43,14 @@ export default function AdminDashboardPage() {
   });
 
   const loadTab = async (currentTab) => {
-    if (currentTab === 'overview') setDash(await apiFetch('/admin/dashboard'));
+    if (currentTab === 'overview') {
+      const [dashboardData, healthData] = await Promise.all([
+        apiFetch('/admin/dashboard'),
+        apiFetch('/health').catch(() => null),
+      ]);
+      setDash(dashboardData);
+      if (healthData?.database) setDbEngine(healthData.database);
+    }
     if (currentTab === 'users') setUsersData(await apiFetch('/admin/users'));
     if (currentTab === 'categories') setCategories(await apiFetch('/admin/categories'));
     if (currentTab === 'courses') setCourses(await apiFetch('/admin/courses'));
@@ -134,7 +142,13 @@ export default function AdminDashboardPage() {
           </span>
           <h1 className="mt-1 text-2xl font-extrabold">Admin Dashboard — Learnova</h1>
         </div>
-        <div className="text-xs text-slate-300">Dữ liệu thống kê trực tiếp từ SQL Server 2022</div>
+        <div className="text-xs text-slate-300">
+          {dbEngine === 'PostgreSQL'
+            ? 'Dữ liệu thống kê trực tiếp từ Neon PostgreSQL'
+            : dbEngine === 'SqlServer'
+              ? 'Dữ liệu thống kê trực tiếp từ SQL Server 2022'
+              : 'Dữ liệu thống kê trực tiếp từ cơ sở dữ liệu hệ thống'}
+        </div>
       </div>
 
       <div className="mt-6 flex flex-wrap gap-2">

@@ -18,6 +18,8 @@ export default function CourseCard({ course }) {
         <img
           src={course.thumbnailUrl}
           alt={course.title}
+          loading="eager"
+          decoding="sync"
           className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
         />
         {course.isBestseller && (
