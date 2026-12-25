@@ -269,7 +269,7 @@ Bạn sẽ học được gì?
 
         var orderTemplates = new[]
         {
-            (StudentIdx: 0, Courses: new[] { 0, 6 }, DaysAgo: 150, Bank: "NCB", Status: "Paid"),
+            (StudentIdx: 9, Courses: new[] { 0, 6 }, DaysAgo: 150, Bank: "NCB", Status: "Paid"),
             (StudentIdx: 1, Courses: new[] { 1, 9 }, DaysAgo: 120, Bank: "VCB", Status: "Paid"),
             (StudentIdx: 2, Courses: new[] { 3, 12 }, DaysAgo: 95, Bank: "BIDV", Status: "Paid"),
             (StudentIdx: 3, Courses: new[] { 0, 3, 18 }, DaysAgo: 70, Bank: "TCB", Status: "Paid"),
@@ -279,7 +279,7 @@ Bạn sẽ học được gì?
             (StudentIdx: 7, Courses: new[] { 0, 10 }, DaysAgo: 9, Bank: "BIDV", Status: "Paid"),
             (StudentIdx: 8, Courses: new[] { 13, 14 }, DaysAgo: 4, Bank: "TCB", Status: "Paid"),
             (StudentIdx: 9, Courses: new[] { 7 }, DaysAgo: 2, Bank: "NCB", Status: "Pending"),
-            (StudentIdx: 0, Courses: new[] { 12 }, DaysAgo: 1, Bank: "NCB", Status: "Cancelled")
+            (StudentIdx: 8, Courses: new[] { 12 }, DaysAgo: 1, Bank: "NCB", Status: "Cancelled")
         };
 
         int orderSeq = 1;
@@ -442,10 +442,10 @@ Bạn sẽ học được gì?
 
         var reviewsData = new[]
         {
-            (CourseIdx: 0, UserId: studentIds[0], Rating: 5, Comment: "Khóa học cực kỳ thực tế, phần tích hợp thanh toán VNPay và bảo mật đơn hàng giúp mình hiểu rõ toàn bộ luồng nghiệp vụ TMĐT."),
+            (CourseIdx: 0, UserId: studentIds[9], Rating: 5, Comment: "Khóa học cực kỳ thực tế, phần tích hợp thanh toán VNPay và bảo mật đơn hàng giúp mình hiểu rõ toàn bộ luồng nghiệp vụ TMĐT."),
             (CourseIdx: 0, UserId: studentIds[3], Rating: 5, Comment: "Giảng viên giải thích rất dễ hiểu, bám sát thực tế triển khai tại Việt Nam."),
             (CourseIdx: 0, UserId: studentIds[7], Rating: 4, Comment: "Nội dung đầy đủ, có bài tập case study hay. Rất đáng học cho sinh viên năm cuối."),
-            (CourseIdx: 6, UserId: studentIds[0], Rating: 5, Comment: "Từ người mới làm quen ASP.NET Core và React mà mình đã tự code được hệ thống hoàn chỉnh."),
+            (CourseIdx: 6, UserId: studentIds[9], Rating: 5, Comment: "Từ người mới làm quen ASP.NET Core và React mà mình đã tự code được hệ thống hoàn chỉnh."),
             (CourseIdx: 6, UserId: studentIds[4], Rating: 5, Comment: "Kiến trúc tách bạch Frontend - Backend - SQL Server rất sạch và dễ bảo trì."),
             (CourseIdx: 3, UserId: studentIds[2], Rating: 5, Comment: "Lộ trình Digital Marketing bài bản, ví dụ số liệu thực tế dễ áp dụng."),
             (CourseIdx: 12, UserId: studentIds[4], Rating: 5, Comment: "Phần hướng dẫn thiết kế Dashboard điều hành giúp mình làm báo cáo thực tập rất ấn tượng."),
