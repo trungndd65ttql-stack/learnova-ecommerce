@@ -62,16 +62,31 @@ public class CartOrdersController(DbService db) : ControllerBase
         return new CouponEval(true, null, discount, coupon.Id);
     }
 
+    private sealed class CartItemDto
+    {
+        public int cartItemId { get; set; }
+        public int courseId { get; set; }
+        public string title { get; set; } = "";
+        public string slug { get; set; } = "";
+        public string thumbnailUrl { get; set; } = "";
+        public decimal price { get; set; }
+        public decimal? discountPrice { get; set; }
+        public decimal effectivePrice { get; set; }
+        public string instructorName { get; set; } = "";
+        public string level { get; set; } = "";
+        public int totalDurationMinutes { get; set; }
+    }
+
     [HttpGet("api/cart")]
     public async Task<IActionResult> GetCart()
     {
         var userId = User.GetUserId()!.Value;
         using var conn = db.CreateConnection();
-        var items = (await conn.QueryAsync<dynamic>(@"
-            SELECT ci.Id AS ""cartItemId"", c.Id AS ""courseId"", c.Title AS ""title"", c.Slug AS ""slug"",
-                   c.ThumbnailUrl AS ""thumbnailUrl"", c.Price AS ""price"", c.DiscountPrice AS ""discountPrice"",
-                   COALESCE(c.DiscountPrice, c.Price) AS ""effectivePrice"",
-                   u.FullName AS ""instructorName"", c.Level AS ""level"", c.TotalDurationMinutes AS ""totalDurationMinutes""
+        var items = (await conn.QueryAsync<CartItemDto>(@"
+            SELECT ci.Id AS cartItemId, c.Id AS courseId, c.Title AS title, c.Slug AS slug,
+                   c.ThumbnailUrl AS thumbnailUrl, c.Price AS price, c.DiscountPrice AS discountPrice,
+                   COALESCE(c.DiscountPrice, c.Price) AS effectivePrice,
+                   u.FullName AS instructorName, c.Level AS level, c.TotalDurationMinutes AS totalDurationMinutes
             FROM dbo.Cart ca
             JOIN dbo.CartItems ci ON ci.CartId = ca.Id
             JOIN dbo.Courses c ON ci.CourseId = c.Id
@@ -81,7 +96,7 @@ public class CartOrdersController(DbService db) : ControllerBase
             ORDER BY ci.AddedAt DESC;",
             new { UserId = userId })).ToList();
 
-        decimal subTotal = items.Sum(x => Convert.ToDecimal(x.effectivePrice));
+        decimal subTotal = items.Sum(x => x.effectivePrice);
         return Ok(new { items, subTotal, count = items.Count });
     }
 
