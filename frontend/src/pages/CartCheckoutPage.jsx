@@ -1,16 +1,45 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { CreditCard, Receipt, ShieldCheck, Tag, Trash2 } from 'lucide-react';
+import { Building2, CreditCard, Globe, QrCode, Receipt, ShieldCheck, Tag, Trash2, Wallet } from 'lucide-react';
 import { apiFetch, formatDate, formatVnd } from '../api';
 import { useAuth } from '../context/AuthContext';
 
-const BANKS = [
-  { code: '', name: 'Chọn ngân hàng tại cổng VNPay' },
+const PAYMENT_METHODS = [
+  {
+    code: '',
+    label: 'Cổng VNPay (Đầy đủ lựa chọn)',
+    desc: 'Tự chọn QR, ATM nội địa, thẻ quốc tế hoặc Ví VNPay',
+    icon: Wallet,
+  },
+  {
+    code: 'VNPAYQR',
+    label: 'Quét mã VNPAY-QR',
+    desc: 'Hiển thị thẳng mã QR để quét bằng App ngân hàng',
+    icon: QrCode,
+  },
+  {
+    code: 'VNBANK',
+    label: 'Thẻ ATM / Tài khoản ngân hàng',
+    desc: 'Hơn 40 ngân hàng nội địa (Vietcombank, BIDV, TCB, NCB...)',
+    icon: Building2,
+  },
+  {
+    code: 'INTCARD',
+    label: 'Thẻ quốc tế (VISA / Master / JCB)',
+    desc: 'Thanh toán qua thẻ tín dụng hoặc ghi nợ quốc tế',
+    icon: Globe,
+  },
+];
+
+const QUICK_BANKS = [
   { code: 'NCB', name: 'Ngân hàng NCB (Thẻ test Sandbox)' },
-  { code: 'VCB', name: 'Vietcombank (VCB)' },
+  { code: 'VIETCOMBANK', name: 'Vietcombank' },
   { code: 'BIDV', name: 'BIDV' },
-  { code: 'TCB', name: 'Techcombank' },
-  { code: 'MB', name: 'MB Bank' },
+  { code: 'TECHCOMBANK', name: 'Techcombank' },
+  { code: 'MBBANK', name: 'MB Bank' },
+  { code: 'ACB', name: 'ACB' },
+  { code: 'VPBANK', name: 'VPBank' },
+  { code: 'SACOMBANK', name: 'Sacombank' },
 ];
 
 export function CartPage() {
@@ -18,7 +47,7 @@ export function CartPage() {
   const navigate = useNavigate();
   const [couponCode, setCouponCode] = useState('');
   const [appliedCoupon, setAppliedCoupon] = useState(null);
-  const [bankCode, setBankCode] = useState('NCB');
+  const [bankCode, setBankCode] = useState('');
   const [note, setNote] = useState('');
   const [gatewayStatus, setGatewayStatus] = useState(null);
   const [submitting, setSubmitting] = useState(false);
@@ -184,13 +213,44 @@ export function CartPage() {
 
               <div className="mt-5 space-y-3">
                 <div>
-                  <label className="text-xs font-bold text-slate-700">Ngân hàng liên kết VNPay</label>
+                  <label className="text-xs font-bold text-slate-700">Phương thức thanh toán liên ngân hàng</label>
+                  <div className="mt-2 space-y-2">
+                    {PAYMENT_METHODS.map((m) => {
+                      const Icon = m.icon;
+                      const active = bankCode === m.code;
+                      return (
+                        <button
+                          key={m.code || 'ALL'}
+                          type="button"
+                          onClick={() => setBankCode(m.code)}
+                          className={`flex w-full items-start gap-3 rounded-xl border p-3 text-left transition ${
+                            active
+                              ? 'border-blue-700 bg-blue-50/70 ring-1 ring-blue-700'
+                              : 'border-slate-200 bg-white hover:border-slate-300'
+                          }`}
+                        >
+                          <div className={`mt-0.5 rounded-lg p-1.5 ${active ? 'bg-blue-700 text-white' : 'bg-slate-100 text-slate-600'}`}>
+                            <Icon className="h-4 w-4" />
+                          </div>
+                          <div className="min-w-0 flex-1">
+                            <div className="text-xs font-extrabold text-slate-900">{m.label}</div>
+                            <div className="text-[11px] text-slate-500">{m.desc}</div>
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <div>
+                  <label className="text-xs font-bold text-slate-700">Hoặc chọn nhanh ngân hàng cụ thể</label>
                   <select
-                    value={bankCode}
+                    value={QUICK_BANKS.some((b) => b.code === bankCode) ? bankCode : ''}
                     onChange={(e) => setBankCode(e.target.value)}
-                    className="mt-1 w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm"
+                    className="mt-1 w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-700"
                   >
-                    {BANKS.map((b) => (
+                    <option value="">-- Dùng phương thức đã chọn ở trên --</option>
+                    {QUICK_BANKS.map((b) => (
                       <option key={b.code} value={b.code}>{b.name}</option>
                     ))}
                   </select>
@@ -254,7 +314,7 @@ export function OrdersPage() {
     try {
       const pay = await apiFetch('/payments/create-vnpay', {
         method: 'POST',
-        body: JSON.stringify({ orderId, bankCode: 'NCB' }),
+        body: JSON.stringify({ orderId, bankCode: '' }),
       });
       if (pay.isSimulated) {
         const url = new URL(pay.paymentUrl);
